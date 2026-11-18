@@ -2,7 +2,13 @@
   "_comment": "Wording changes applied on top of the Figma copy by tools/convert.py (2026-11-07: lead with the MA, skills and work; describe own labels modestly). 'find' replaces text inside a text layer; 'exact' replaces a whole layer whose text is exactly this. 'pages' limits a rule to those page slugs ('*' = every page). The converter warns about any rule that matched nothing.",
   "rules": [
     { "pages": ["cover"], "find": "Brands, posters and hand-drawn films, from someone who has founded two brands.",
-      "replace": "Brands, posters and hand-drawn films, by an MA graphic designer." },
+      "replace": "Brands, posters and hand-drawn films, by a 2026 MA graphic design graduate." },
+
+    { "pages": ["cover"], "exact": "Graphic Designer", "replace": "Graphic Designer · MA Graduate 2026" },
+    { "pages": ["contact"], "find": "I’m looking for a full-time design role in branding, posters, illustration or animation.",
+      "replace": "I’m a 2026 MA Graphic Design graduate looking for a graduate or junior design role in branding, packaging, posters, illustration or animation, anywhere in the UK." },
+    { "pages": ["contact"], "find": "I’m looking for a full-time UI/UX or design role.",
+      "replace": "I’m a 2026 MA Graphic Design graduate looking for a graduate or junior UI/UX or graphic design role, anywhere in the UK." },
 
     { "pages": ["introduction"], "exact": "Founder & Designer", "replace": "Brand Designer (own label)" },
     { "pages": ["introduction"], "exact": "Founder & Brand Manager", "replace": "Brand & Label Designer (family business)" },

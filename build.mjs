@@ -24,13 +24,13 @@ const REPORT = JSON.parse(readFileSync(join(ROOT, 'tools', 'report.json'), 'utf8
 const MAGAZINES = {
   'ui-ux': {
     title: 'UI/UX Design — Bobby Keerthan',
-    description: 'Bobby Keerthan, UI/UX & Graphic Designer. Apps, websites and brands, by an MA graphic and UI/UX designer.',
+    description: 'Bobby Keerthan, UI/UX & Graphic Designer. Apps, websites and brands, by a 2026 MA graphic and UI/UX design graduate.',
     label: 'UI/UX Design',
     other: { href: '../graphic/', label: 'Graphic Design', short: 'Graphic' },
   },
   graphic: {
     title: 'Graphic Design — Bobby Keerthan',
-    description: 'Bobby Keerthan, Graphic Designer. Brands, posters and hand-drawn films, by an MA graphic designer.',
+    description: 'Bobby Keerthan, Graphic Designer. Brands, posters and hand-drawn films, by a 2026 MA graphic design graduate.',
     label: 'Graphic Design',
     other: { href: '../ui-ux/', label: 'UI/UX Design', short: 'UI/UX' },
   },
