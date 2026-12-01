@@ -1,0 +1,91 @@
+/* Magazines page: the two portfolio magazines side by side, like books on a table */
+.shelf-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.shelf-back { padding: 8px 18px; border: 1px solid var(--ink); border-radius: 999px; font: 500 15px/1.2 var(--sans); }
+.shelf-back:hover { text-decoration: none; background: var(--ink); color: var(--cream); }
+
+.shelf-main { flex: 1; display: flex; flex-direction: column; align-items: center; padding: clamp(28px, 4vw, 56px) 0 24px; text-align: center; }
+.shelf-title { font: 400 clamp(44px, 6vw, 96px)/0.95 var(--serif); letter-spacing: -0.025em; }
+.shelf-note { margin-top: 16px; font: 400 17px/1.5 var(--sans); color: var(--grey); }
+
+.shelf { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 110px); width: 100%; max-width: 1180px; margin-top: clamp(36px, 5vw, 64px); perspective: 1800px; }
+.mag { display: flex; flex-direction: column; align-items: center; color: var(--ink); }
+.mag:hover { text-decoration: none; }
+
+/* The book: cover + spine shading + page edges + shadow */
+.mag__book {
+  position: relative; display: block; width: min(100%, 420px); aspect-ratio: 1 / 1.414;
+  transform: rotateY(-14deg) rotateX(4deg); transform-style: preserve-3d; transform-origin: left center;
+  transition: transform 0.55s cubic-bezier(.2, .7, .2, 1);
+}
+.shelf li:last-child .mag__book { transform: rotateY(12deg) rotateX(4deg); transform-origin: center center; }
+.mag__book::before { /* page edges peeking out */
+  content: ""; position: absolute; inset: 6px -10px 6px 6px; z-index: -1;
+  background: repeating-linear-gradient(90deg, #fbfaf6 0 2px, #e4dfd3 2px 3px);
+  border-radius: 0 4px 4px 0; box-shadow: 0 30px 60px rgba(26, 25, 22, 0.28), 0 8px 18px rgba(26, 25, 22, 0.16);
+}
+.mag:hover .mag__book, .mag:focus-visible .mag__book { transform: rotateY(0) rotateX(0) translateY(-10px); }
+
+.mag__cover {
+  position: absolute; inset: 0; display: flex; flex-direction: column; overflow: hidden;
+  padding: 7% 7% 6%; text-align: left; background: var(--cream); border-radius: 2px 6px 6px 2px;
+}
+.mag__cover::after { /* spine crease */
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 7%;
+  background: linear-gradient(90deg, rgba(0,0,0,0.22), rgba(0,0,0,0.05) 40%, rgba(255,255,255,0.35) 55%, rgba(0,0,0,0) 100%);
+  pointer-events: none;
+}
+.mag__kicker { display: flex; gap: 14px; font: 400 clamp(10px, 1vw, 13px)/1.2 var(--sans); color: var(--grey); }
+.mag__kicker b { font-weight: 600; color: var(--ink); }
+.mag__name { margin-top: 9%; font: 400 clamp(40px, 5vw, 76px)/0.86 var(--serif); letter-spacing: -0.03em; color: var(--ink); }
+.mag__role { margin-top: 5%; font: 500 clamp(10px, 1vw, 13px)/1.3 var(--sans); color: var(--ink); }
+.mag__art { flex: 1; min-height: 0; margin: 7% 0 6%; }
+.mag__lines { padding-top: 4%; border-top: 2px solid var(--accent); width: max-content; max-width: 100%; font: 400 clamp(10px, 0.95vw, 12px)/1.4 var(--sans); color: var(--body); }
+
+.mag__art--phones { display: flex; justify-content: center; gap: 7%; padding-top: 7%; background: #E9EAF0; overflow: hidden; }
+.mag__art--phones img { width: 34%; height: auto; align-self: flex-start; border-radius: 9% / 4.2%; box-shadow: 0 10px 24px rgba(0,0,0,0.18); }
+.mag__art--grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 4px; }
+.mag__art--grid img { width: 100%; height: 100%; object-fit: cover; min-height: 0; }
+
+.mag__label { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; align-items: baseline; width: min(100%, 420px); margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--ink); text-align: left; }
+.mag__num { font: 300 clamp(24px, 2vw, 32px)/1 var(--serif); color: var(--accent); }
+.mag__title { font: 400 clamp(28px, 2.6vw, 42px)/1.05 var(--serif); letter-spacing: -0.01em; }
+.mag:hover .op-choice__arrow { transform: translateX(8px); }
+.mag__desc { grid-column: 2; font: 400 15px/1.5 var(--sans); color: var(--body); }
+
+@media (max-width: 767px) {
+  .shelf { grid-template-columns: 1fr; gap: 56px; perspective: none; }
+  .mag__book, .shelf li:last-child .mag__book { width: min(82%, 360px); transform: rotate(-2deg); }
+  .shelf li:last-child .mag__book { transform: rotate(2deg); }
+  .mag__book::before { inset: 6px -8px 6px 6px; }
+  .mag__name { font-size: clamp(40px, 13vw, 64px); }
+  .mag__kicker, .mag__role, .mag__lines { font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) { .mag__book { transition: none; } }
+@media (min-width: 768px) {
+  .mag__book, .mag__label { width: clamp(260px, calc((100vh - 420px) / 1.414), 420px); }
+  .mag__name { font-size: clamp(36px, calc((100vh - 400px) / 9), 64px); }
+  .shelf { margin-top: 32px; }
+  .mag__label { margin-top: 26px; }
+}
+@media (min-width: 768px) {
+  .mag__label { width: clamp(340px, calc((100vh - 400px) / 1.414 + 60px), 440px); }
+  .mag__title { white-space: nowrap; font-size: clamp(26px, 2.3vw, 36px); }
+}
+/* Titles sit above the books (2 Dec) */
+.shelf { margin-top: clamp(16px, 3vw, 40px); }
+.mag__label { margin: 0 0 clamp(28px, 3vw, 44px); padding: 0 0 16px; border-top: 0; border-bottom: 1px solid var(--ink); }
+@media (min-width: 768px) { .mag__label { margin-top: 0; } .mag__book, .mag__label { } }
+
+/* Dark "table" so the cream magazines stand out (2 Dec) */
+.shelf-page { background: var(--table); color: var(--on-night); }
+.shelf-page .op-kicker { color: #a39e93; }
+.shelf-page .op-kicker__strong { color: #F2EFE8; }
+.shelf-page .shelf-back { border-color: #F2EFE8; color: #F2EFE8; }
+.shelf-page .shelf-back:hover { background: #F2EFE8; color: var(--ink); }
+.shelf-page .mag { color: #F2EFE8; }
+.shelf-page .mag__label { border-bottom-color: rgba(242, 239, 232, 0.45); }
+.shelf-page .mag__desc { color: #c9c4b8; }
+.shelf-page .mag__book::before { box-shadow: 0 34px 70px rgba(0, 0, 0, 0.6), 0 10px 22px rgba(0, 0, 0, 0.4); }
+
+.shelf-page .mag__num { color: var(--hot); }
+.shelf-page .mag__lines { border-top-color: var(--hot-ink); }

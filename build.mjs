@@ -70,6 +70,8 @@ for (const dir of ['css', 'js', 'img', 'vendor', 'apps']) {
   cpSync(join(SRC, dir), join(OUT, dir), { recursive: true });
 }
 writeFileSync(join(OUT, 'index.html'), share(read('index.html'), ''));
+mkdirSync(join(OUT, 'magazines'), { recursive: true });
+writeFileSync(join(OUT, 'magazines', 'index.html'), share(read('magazines.html'), 'magazines/'));
 for (const file of ['favicon.svg', 'apple-touch-icon.png', 'og.jpg', '.nojekyll']) {
   if (existsSync(join(SRC, file))) cpSync(join(SRC, file), join(OUT, file));
 }

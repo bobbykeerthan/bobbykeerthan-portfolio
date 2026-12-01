@@ -426,3 +426,16 @@
     border-radius: 0 0 12px 12px;
   }
 }
+
+/* ===== Night table for the desktop magazine (2 Dec 2026): cream pages on a dark desk ===== */
+.is-canvas body { background: var(--table); }
+.is-canvas .run-head { color: var(--on-night); border-bottom-color: rgba(242, 239, 232, 0.25); }
+.is-canvas .run-head__name span { color: var(--on-night-soft); }
+.is-canvas .mag-menu { background: var(--cream); color: var(--ink); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); }
+.is-canvas .mag-menu__arrow:hover { background: rgba(26, 25, 22, 0.08); }
+.is-canvas .mag-menu__switch { background: var(--hot); color: var(--on-hot); }
+.is-canvas .mag-menu__switch:hover { background: #F2C64A; }
+.is-canvas .mag-menu :focus-visible { outline-color: var(--hot); }
+.is-canvas .view-toggle { background: rgba(242, 239, 232, 0.92); color: var(--ink); border-color: transparent; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4); }
+.is-canvas .view-toggle:hover { background: var(--cream); }
+.is-canvas .mag-menu__item:hover { background: rgba(26, 25, 22, 0.08); }
