@@ -1,5 +1,5 @@
 // Magazine engine: page-flip on desktop, fade with reduced motion, swipe on phones.
-// Deep links: /ui-ux/#cashsplit opens that page directly.
+// Deep links: /portfolio/#cashsplit opens that page directly.
 (function () {
   'use strict';
 

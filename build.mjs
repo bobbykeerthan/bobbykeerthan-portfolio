@@ -21,19 +21,36 @@ const share = (html, page) => SITE === '/' ? html : html
 const ORDER = JSON.parse(readFileSync(join(ROOT, 'tools', 'pages.json'), 'utf8'));
 const REPORT = JSON.parse(readFileSync(join(ROOT, 'tools', 'report.json'), 'utf8'));
 
+// One combined magazine (Aistė, 1 Dec: one book, not split in two). Pages come from the two
+// Figma magazines: graphic work first, then UI/UX, with one cover, contents and contact.
 const MAGAZINES = {
-  'ui-ux': {
-    title: 'UI/UX Design — Bobby Keerthan',
-    description: 'Bobby Keerthan, UI/UX & Graphic Designer. Apps, websites and brands, by a 2026 MA graphic and UI/UX design graduate.',
-    label: 'UI/UX Design',
-    other: { href: '../graphic/', label: 'Graphic Design', short: 'Graphic' },
+  portfolio: {
+    title: 'Portfolio — Bobby Keerthan',
+    description: 'Bobby Keerthan, Graphic & UI/UX Designer. Brands, posters, hand-drawn films, apps and websites, by a 2026 MA graphic design graduate.',
+    label: 'Portfolio',
+    sources: ['graphic', 'ui-ux'],
   },
-  graphic: {
-    title: 'Graphic Design — Bobby Keerthan',
-    description: 'Bobby Keerthan, Graphic Designer. Brands, posters and hand-drawn films, by a 2026 MA graphic design graduate.',
-    label: 'Graphic Design',
-    other: { href: '../ui-ux/', label: 'UI/UX Design', short: 'UI/UX' },
-  },
+};
+const pick = (mag, slugs) => slugs.map(slug => {
+  const p = ORDER[mag].find(e => e.slug === slug);
+  if (!p) throw new Error(`No page ${mag}/${slug}`);
+  return { ...p, mag };
+});
+const graphicWork = ORDER.graphic.map(e => e.slug).filter(s => !['cover', 'contents', 'introduction', 'education', 'contact'].includes(s));
+const uiuxWork = ORDER['ui-ux'].map(e => e.slug).filter(s => !['cover', 'contents', 'introduction', 'education', 'contact'].includes(s));
+ORDER.portfolio = [
+  { slug: 'cover', hand: 'portfolio/cover' },
+  { slug: 'contents', hand: 'portfolio/contents' },
+  ...pick('graphic', ['introduction', 'education', ...graphicWork]),
+  ...pick('ui-ux', uiuxWork),
+  ...pick('graphic', ['contact']),
+  { slug: 'back-cover', hand: 'portfolio/back' },
+];
+// Section numbers printed on the generated pages, renumbered for the combined contents
+const RENUMBER = {
+  'ui-ux/arrive': ['<p class="abs e1">04</p>', '<p class="abs e1">08</p>'],
+  'ui-ux/web-design': ['<p class="abs e1">05</p>', '<p class="abs e1">09</p>'],
+  'graphic/contact': ['<p class="abs e1">08</p>', '<p class="abs e1">10</p>'],
 };
 
 // One Google Fonts request per magazine, with only the families and weights its pages use
@@ -70,8 +87,6 @@ for (const dir of ['css', 'js', 'img', 'vendor', 'apps']) {
   cpSync(join(SRC, dir), join(OUT, dir), { recursive: true });
 }
 writeFileSync(join(OUT, 'index.html'), share(read('index.html'), ''));
-mkdirSync(join(OUT, 'magazines'), { recursive: true });
-writeFileSync(join(OUT, 'magazines', 'index.html'), share(read('magazines.html'), 'magazines/'));
 for (const file of ['favicon.svg', 'apple-touch-icon.png', 'og.jpg', '.nojekyll']) {
   if (existsSync(join(SRC, file))) cpSync(join(SRC, file), join(OUT, file));
 }
@@ -89,30 +104,46 @@ const minCss = css => css
 const walk = dir => readdirSync(dir, { withFileTypes: true }).flatMap(d => d.isDirectory() ? walk(join(dir, d.name)) : [join(dir, d.name)]);
 for (const f of walk(OUT).filter(f => f.endsWith('.css'))) writeFileSync(f, minCss(readFileSync(f, 'utf8')));
 // One stylesheet per magazine (fewer round trips before the first paint on phones)
-for (const slug of Object.keys(MAGAZINES)) {
-  const parts = ['base.css', 'magazine.css', 'pages.css', `pages-gen-${slug}.css`].map(f => readFileSync(join(OUT, 'css', f), 'utf8'));
+for (const [slug, mag] of Object.entries(MAGAZINES)) {
+  const parts = ['base.css', 'magazine.css', 'pages.css', ...mag.sources.map(m => `pages-gen-${m}.css`)].map(f => readFileSync(join(OUT, 'css', f), 'utf8'));
   writeFileSync(join(OUT, 'css', `bundle-${slug}.css`), parts.join('\n'));
 }
-for (const f of ['magazine.css', 'pages.css', ...Object.keys(MAGAZINES).map(s => `pages-gen-${s}.css`)]) rmSync(join(OUT, 'css', f));
+for (const f of ['magazine.css', 'pages.css', 'pages-gen-graphic.css', 'pages-gen-ui-ux.css']) rmSync(join(OUT, 'css', f));
 
 const template = read('magazine.html');
 for (const [slug, mag] of Object.entries(MAGAZINES)) {
   const pages = ORDER[slug]
-    .map(p => read(p.hand ? `pages/${p.hand}.html` : `pages/gen/${slug}/${p.slug}.html`).trim())
+    .map(p => {
+      let html = read(p.hand ? `pages/${p.hand}.html` : `pages/gen/${p.mag}/${p.slug}.html`).trim();
+      const fix = RENUMBER[`${p.mag}/${p.slug}`];
+      if (fix) {
+        if (!html.includes(fix[0])) throw new Error(`Section number not found on ${p.mag}/${p.slug}`);
+        html = html.replace(fix[0], fix[1]);
+      }
+      return html;
+    })
     .join('\n\n');
   const html = fill(template, {
     TITLE: mag.title,
     DESCRIPTION: mag.description,
     SLUG: slug,
     LABEL: mag.label,
-    OTHER_HREF: mag.other.href,
-    OTHER_LABEL: mag.other.label,
-    OTHER_SHORT: mag.other.short,
-    FONTS: fontsUrl(REPORT.fonts[slug] || []),
+    FONTS: fontsUrl(mag.sources.flatMap(m => REPORT.fonts[m] || [])),
     PAGES: pages,
   });
   mkdirSync(join(OUT, slug), { recursive: true });
   writeFileSync(join(OUT, slug, 'index.html'), share(html, `${slug}/`));
+}
+
+// The old addresses (/graphic/, /ui-ux/, /magazines/) forward to the combined magazine, keeping
+// any #page link (e.g. /ui-ux/#cashsplit). Plain redirect pages, no styling needed.
+const redirect = `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Portfolio — Bobby Keerthan</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="../portfolio/">
+<meta http-equiv="refresh" content="0; url=../portfolio/"><script src="../js/redirect.js"></script></head>
+<body><p><a href="../portfolio/">Open the portfolio</a></p></body></html>`;
+for (const old of ['graphic', 'ui-ux', 'magazines']) {
+  mkdirSync(join(OUT, old), { recursive: true });
+  writeFileSync(join(OUT, old, 'index.html'), redirect);
 }
 
 // Cache-busting: GitHub Pages lets browsers keep files for 10 minutes, so every link to our own
@@ -127,4 +158,4 @@ const stamp = (htmlFile) => {
 };
 for (const f of walk(OUT).filter(f => f.endsWith('.html'))) stamp(f);
 
-console.log(`Built ${Object.keys(MAGAZINES).length} magazines into docs/ (base ${BASE})`);
+console.log(`Built ${Object.keys(MAGAZINES).length} magazine(s), ${ORDER.portfolio.length} pages, into docs/ (base ${BASE})`);

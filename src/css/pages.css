@@ -249,3 +249,22 @@
 .strip-link { position: relative; color: inherit; text-decoration: none; }
 .strip-link::after { content: ''; position: absolute; inset: -22px -10px; }
 .strip-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* Back cover: closes the book so the last spread has a page on both sides
+   (a lone back page made the page-turn show a ghost copy of the turning page) */
+.c-back, .is-canvas .canvas.c-back { background: #141311; }
+.is-flow .page:has(> .c-back) { background: #141311; }
+.bk-kicker { display: flex; gap: 64px; font: 16px/1.09 var(--sans); letter-spacing: 0.01em; color: #b3ada1; }
+.bk-kicker__strong { font-weight: 600; color: #F2EFE8; }
+.bk-mark { display: block; width: 56px; height: 2px; background: #E8B422; }
+.bk-thanks { font: 300 32px/1.2 var(--serif); color: #F2EFE8; }
+.bk-contact { font: 400 16px/1.65 var(--sans); color: #b3ada1; }
+.is-canvas .bk-kicker { left: 84px; top: 64px; }
+.is-canvas .bk-mark { left: 84px; top: 1060px; }
+.is-canvas .bk-thanks { left: 84px; top: 1082px; }
+.is-canvas .bk-contact { left: 1100px; top: 1122px; text-align: right; width: 570px; }
+.is-flow .c-back { padding-bottom: 48px; }
+.is-flow .c-back .bk-kicker { gap: 24px; font-size: 14px; }
+.is-flow .c-back .bk-mark { margin-top: 40px; }
+.is-flow .c-back .bk-thanks { margin-top: 20px; font-size: 24px; }
+.is-flow .c-back .bk-contact { margin-top: 16px; }
