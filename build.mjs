@@ -83,7 +83,7 @@ const fill = (tpl, vars) => tpl.replace(/\{\{(\w+)\}\}/g, (m, k) => {
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT, { recursive: true });
 
-for (const dir of ['css', 'js', 'img', 'vendor', 'apps']) {
+for (const dir of ['css', 'js', 'img', 'vendor', 'apps', 'video', 'social']) {
   cpSync(join(SRC, dir), join(OUT, dir), { recursive: true });
 }
 writeFileSync(join(OUT, 'index.html'), share(read('index.html'), ''));

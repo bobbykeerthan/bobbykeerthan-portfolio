@@ -20,11 +20,11 @@
       "replace": "A small family food label. I designed the product labels for wholesale packs and the retail bottles sold on Amazon." },
     { "pages": ["introduction"],
       "find": "I joined a tiny shop with one employee. With just an iPhone and an old PC, I planned, shot and edited YouTube videos, growing the channel from 0 to 5,000 subscribers. I opened an online store, ran ad campaigns and set up wholesale deals with other herbal brands. When I left, it had grown into a medium-sized business.",
-      "replace": "I joined a small herbal shop. With just an iPhone and an old PC, I planned, shot and edited YouTube videos (0 to 5,000 subscribers), designed the packaging and labels, and set up the online store." },
+      "replace": "I joined a small herbal shop. With just an iPhone, I planned, shot and edited the shop’s YouTube videos (almost 5,000 subscribers), designed the packaging and labels, and set up the online store." },
 
     { "pages": ["prince-herbals"],
       "find": "Along the way the shop grew from one employee to a medium-sized business, and our YouTube channel from 0 to 5,000 subscribers.",
-      "replace": "I also shot and edited the shop's YouTube videos, growing the channel from 0 to 5,000 subscribers." },
+      "replace": "I also shot and edited the shop's YouTube videos on an iPhone." },
 
     { "pages": ["silvercrow-identity"],
       "find": "I studied engineering, but I always wanted to be creative, so I started a brand where I could be. I designed film and anime tees, and printed wholesale too.",
