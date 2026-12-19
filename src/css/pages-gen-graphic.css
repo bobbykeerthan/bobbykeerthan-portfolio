@@ -1822,3 +1822,17 @@
 .is-flow .g-34-755 .e27 { font-size: 15px; white-space: pre-wrap; }
 .is-flow .g-34-755 .e28 { font-size: 15px; white-space: pre-wrap; }
 .is-flow .g-34-755 .e30 { font-size: 15px; white-space: pre-wrap; }
+
+/* Social content & posters opener (hand edit 2026-12-19) */
+.g-34-521 .e2 { font-size: 96px; }
+.is-canvas .g-34-521 .sx-reel { left: 84px; top: 756px; width: 141px; height: 250px; z-index: 20; display:block; overflow:hidden; }
+.g-34-521 .sx-reel img { width:100%; height:100%; object-fit: cover; object-position: 38% 50%; display:block; }
+.is-flow .g-34-521 .sx-reel { display:block; max-width:160px; }
+.is-flow .g-34-521 .sx-reel img { aspect-ratio: 9/16; max-width: 160px; }
+.is-canvas .g-34-521 .sx-reel-t { left: 84px; top: 1020px; width: 141px; }
+.is-canvas .g-34-521 .sx-reel-p { left: 84px; top: 1054px; white-space: pre; }
+.g-34-521 .sx-reel-t { font-family: 'Archivo', system-ui, sans-serif; font-weight: 500; color: #1a1916; font-size: 16px; }
+.g-34-521 .sx-reel-p, .g-34-521 .sx-reel-p a { font-family: 'Fraunces', Georgia, serif; color: #c23f27; font-size: 15px; }
+.g-34-521 .e11 a { color: #c23f27; }
+.is-canvas .g-34-521 .e4, .is-canvas .g-34-521 .e5, .is-canvas .g-34-521 .e6 { left: 250px; }
+.is-canvas .g-34-521 .e7, .is-canvas .g-34-521 .e8, .is-canvas .g-34-521 .e9 { left: 451px; }
