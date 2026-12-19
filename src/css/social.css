@@ -33,3 +33,9 @@ body.opening .op-kicker__strong { color: var(--on-night); }
 @media (min-width: 760px) { .so-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1280px) { .so-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } .so-name { font-size: 22px; } .so-what { font-size: 14px; } }
 @media (prefers-reduced-motion: reduce) { .so-phone video { animation: none; } }
+
+/* Sound toggle on each reel */
+.so-sound { position: absolute; right: 10px; bottom: 10px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border: 0; border-radius: 999px; background: rgba(0,0,0,0.62); color: #fff; font: 600 12px/1 var(--sans); cursor: pointer; backdrop-filter: blur(4px); }
+.so-sound:hover, .so-sound:focus-visible { background: rgba(0,0,0,0.85); }
+.so-sound:focus-visible { outline: 2px solid var(--hot); outline-offset: 2px; }
+.so-sound[aria-pressed="true"] { background: var(--hot); color: #1a1916; }
