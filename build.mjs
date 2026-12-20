@@ -41,7 +41,10 @@ const uiuxWork = ORDER['ui-ux'].map(e => e.slug).filter(s => !['cover', 'content
 ORDER.portfolio = [
   { slug: 'cover', hand: 'portfolio/cover' },
   { slug: 'contents', hand: 'portfolio/contents' },
-  ...pick('graphic', ['introduction', 'education', ...graphicWork]),
+  // Two Reels pages sit straight after the Social Content & Posters opener (two, so every later
+  // spread keeps its left/right pairing). Page folios are renumbered below.
+  ...pick('graphic', ['introduction', 'education', ...graphicWork]).flatMap(p => p.slug === 'posters'
+    ? [p, { slug: 'reels', hand: 'portfolio/reels-1' }, { slug: 'reels-2', hand: 'portfolio/reels-2' }] : [p]),
   ...pick('ui-ux', uiuxWork),
   ...pick('graphic', ['contact']),
   { slug: 'back-cover', hand: 'portfolio/back' },
@@ -113,12 +116,18 @@ for (const f of ['magazine.css', 'pages.css', 'pages-gen-graphic.css', 'pages-ge
 const template = read('magazine.html');
 for (const [slug, mag] of Object.entries(MAGAZINES)) {
   const pages = ORDER[slug]
-    .map(p => {
+    .map((p, i) => {
       let html = read(p.hand ? `pages/${p.hand}.html` : `pages/gen/${p.mag}/${p.slug}.html`).trim();
       const fix = RENUMBER[`${p.mag}/${p.slug}`];
       if (fix) {
         if (!html.includes(fix[0])) throw new Error(`Section number not found on ${p.mag}/${p.slug}`);
         html = html.replace(fix[0], fix[1]);
+      }
+      // Printed page number (bottom corner) = real position in this magazine
+      const folios = [...html.matchAll(/<p class="abs e\d+ desk-only">\d{1,2}<\/p>/g)];
+      if (folios.length) {
+        const f = folios[folios.length - 1];
+        html = html.slice(0, f.index) + f[0].replace(/>\d{1,2}</, '>' + String(i + 1).padStart(2, '0') + '<') + html.slice(f.index + f[0].length);
       }
       return html;
     })

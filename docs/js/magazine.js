@@ -76,6 +76,7 @@
     book.classList.toggle('is-closed-front', twoUp && spread[0] === 0);
     book.classList.toggle('is-closed-back', twoUp && spread.length === 1 && spread[0] !== 0);
     placeToggle();
+    updateReels();
     // Running header: the section(s) on show; hidden while the magazine is closed
     if (head) {
       var names = [];
@@ -254,6 +255,17 @@
   if (mqFlow.addEventListener) mqFlow.addEventListener('change', onModeChange);
   else mqFlow.addListener(onModeChange);
 
+  // ---------- Links, buttons and reels inside pages ----------
+  // page-flip only ignores a press when it lands on the <a>/<button> itself, so a press on the
+  // picture or text inside a link (near a page corner) turned the page instead. Stop those presses
+  // before page-flip sees them; the click still goes to the link.
+  ['mousedown', 'touchstart'].forEach(function (type) {
+    window.addEventListener(type, function (e) {
+      var t = e.target;
+      if (t && t.closest && book.contains(t) && t.closest('a, button, video, input, select, textarea, .rl-phone')) e.stopPropagation();
+    }, true);
+  });
+
   // ---------- Controls ----------
   btnPrev.addEventListener('click', prev);
   btnNext.addEventListener('click', next);
@@ -331,4 +343,44 @@
   });
   // turn on the cover's slide animation once the opening position is settled
   setTimeout(function () { book.classList.add('is-ready'); }, 100);
+
+  // ---------- Reels (Social content pages) ----------
+  // Reels play muted only while their page is open; a button on each turns its sound on.
+  function reelLabel(btn, on) {
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.textContent = on ? '\uD83D\uDD0A Sound on' : '\uD83D\uDD07 Tap for sound';
+  }
+  function updateReels() {
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    Array.prototype.forEach.call(document.querySelectorAll('.rl-phone video'), function (v) {
+      var page = v.closest('.page');
+      var on = page && page.classList.contains('is-current');
+      if (on && !still) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () { v.controls = true; }); }
+      else {
+        v.pause();
+        if (!v.muted) { v.muted = true; var b = v.parentNode.querySelector('.rl-sound'); if (b) reelLabel(b, false); }
+      }
+      if (still) v.controls = true;
+    });
+  }
+  (function () {
+    var vids = Array.prototype.slice.call(document.querySelectorAll('.rl-phone video'));
+    vids.forEach(function (v) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'rl-sound';
+      btn.setAttribute('aria-label', 'Sound for ' + (v.getAttribute('aria-label') || 'this reel'));
+      reelLabel(btn, false);
+      btn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var turnOn = v.muted;
+        vids.forEach(function (o) { if (o !== v && !o.muted) { o.muted = true; reelLabel(o.parentNode.querySelector('.rl-sound'), false); } });
+        v.muted = !turnOn;
+        if (turnOn) { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+        reelLabel(btn, turnOn);
+      });
+      v.parentNode.appendChild(btn);
+    });
+    updateReels();
+  })();
 })();

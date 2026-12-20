@@ -1836,3 +1836,5 @@
 .g-34-521 .e11 a { color: #c23f27; }
 .is-canvas .g-34-521 .e4, .is-canvas .g-34-521 .e5, .is-canvas .g-34-521 .e6 { left: 250px; }
 .is-canvas .g-34-521 .e7, .is-canvas .g-34-521 .e8, .is-canvas .g-34-521 .e9 { left: 451px; }
+.g-34-521 .sx-reel-t a, .g-34-521 .e5 a, .g-34-521 .e8 a { color: inherit; text-decoration: none; }
+.g-34-521 .sx-reel-t a:hover, .g-34-521 .e5 a:hover, .g-34-521 .e8 a:hover { text-decoration: underline; }
