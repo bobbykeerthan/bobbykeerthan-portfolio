@@ -38,6 +38,8 @@ const pick = (mag, slugs) => slugs.map(slug => {
 });
 const graphicWork = ORDER.graphic.map(e => e.slug).filter(s => !['cover', 'contents', 'introduction', 'education', 'contact'].includes(s));
 const uiuxWork = ORDER['ui-ux'].map(e => e.slug).filter(s => !['cover', 'contents', 'introduction', 'education', 'contact'].includes(s));
+const WEB = ['web-design', 'the-culture-club', 'sound-by-sunny'];
+const BRANDING = ['silvercrow', 'silvercrow-identity', 'silvercrow-work', 'prince-herbals', 'prince-herbals-identity'];
 ORDER.portfolio = [
   { slug: 'cover', hand: 'portfolio/cover' },
   { slug: 'contents', hand: 'portfolio/contents' },
@@ -46,22 +48,26 @@ ORDER.portfolio = [
   // UI/UX and Web come first after Education (Bobby, 20 Dec: UI/UX at the front, not page 30).
   // 12 pages, so ARRIVE starts on page 5 as in its own original magazine.
   ...pick('graphic', ['introduction', 'education']),
-  ...pick('ui-ux', uiuxWork),
-  ...pick('graphic', graphicWork).flatMap(p => p.slug === 'posters'
+  // Then Branding (Bobby, 20 Dec: branding right after UI/UX), then Web Design, then the rest.
+  ...pick('ui-ux', uiuxWork.filter(s => !WEB.includes(s))),
+  ...pick('graphic', graphicWork.filter(s => BRANDING.includes(s))),
+  ...pick('ui-ux', WEB),
+  ...pick('graphic', graphicWork.filter(s => !BRANDING.includes(s))).flatMap(p => p.slug === 'posters'
     ? [p, { slug: 'reels', hand: 'portfolio/reels-1' }, { slug: 'reels-2', hand: 'portfolio/reels-2' }] : [p]),
   ...pick('graphic', ['contact']),
   { slug: 'back-cover', hand: 'portfolio/back' },
 ];
 // Section numbers printed on the generated pages, renumbered for the combined contents
 const RENUMBER = {
-  'graphic/silvercrow': ['<p class="abs e1">04</p>', '<p class="abs e1">06</p>'],
+  'graphic/silvercrow': ['<p class="abs e1">04</p>', '<p class="abs e1">05</p>'],
+  'ui-ux/web-design': ['<p class="abs e1">05</p>', '<p class="abs e1">06</p>'],
   'graphic/posters': ['<p class="abs e1">05</p>', '<p class="abs e1">07</p>'],
   'graphic/illustration': ['<p class="abs e1">06</p>', '<p class="abs e1">08</p>'],
   'graphic/photography': ['<p class="abs e2">07</p>', '<p class="abs e2">09</p>'],
   'graphic/contact': ['<p class="abs e1">08</p>', '<p class="abs e1">10</p>'],
 };
 // Section numbers in the index strip at the foot of each page, for the combined magazine
-const SECTION_NO = { introduction: '01', arrive: '04', 'web-design': '05', silvercrow: '06', posters: '07', illustration: '08', photography: '09', contact: '10' };
+const SECTION_NO = { introduction: '01', arrive: '04', silvercrow: '05', 'web-design': '06', posters: '07', illustration: '08', photography: '09', contact: '10' };
 
 // One Google Fonts request per magazine, with only the families and weights its pages use
 const WEIGHT = [['ExtraLight', 200], ['Thin', 100], ['Light', 300], ['SemiBold', 600], ['Semi Bold', 600],
