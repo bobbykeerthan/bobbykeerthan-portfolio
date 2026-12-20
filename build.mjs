@@ -43,18 +43,25 @@ ORDER.portfolio = [
   { slug: 'contents', hand: 'portfolio/contents' },
   // Two Reels pages sit straight after the Social Content & Posters opener (two, so every later
   // spread keeps its left/right pairing). Page folios are renumbered below.
-  ...pick('graphic', ['introduction', 'education', ...graphicWork]).flatMap(p => p.slug === 'posters'
-    ? [p, { slug: 'reels', hand: 'portfolio/reels-1' }, { slug: 'reels-2', hand: 'portfolio/reels-2' }] : [p]),
+  // UI/UX and Web come first after Education (Bobby, 20 Dec: UI/UX at the front, not page 30).
+  // 12 pages, so ARRIVE starts on page 5 as in its own original magazine.
+  ...pick('graphic', ['introduction', 'education']),
   ...pick('ui-ux', uiuxWork),
+  ...pick('graphic', graphicWork).flatMap(p => p.slug === 'posters'
+    ? [p, { slug: 'reels', hand: 'portfolio/reels-1' }, { slug: 'reels-2', hand: 'portfolio/reels-2' }] : [p]),
   ...pick('graphic', ['contact']),
   { slug: 'back-cover', hand: 'portfolio/back' },
 ];
 // Section numbers printed on the generated pages, renumbered for the combined contents
 const RENUMBER = {
-  'ui-ux/arrive': ['<p class="abs e1">04</p>', '<p class="abs e1">08</p>'],
-  'ui-ux/web-design': ['<p class="abs e1">05</p>', '<p class="abs e1">09</p>'],
+  'graphic/silvercrow': ['<p class="abs e1">04</p>', '<p class="abs e1">06</p>'],
+  'graphic/posters': ['<p class="abs e1">05</p>', '<p class="abs e1">07</p>'],
+  'graphic/illustration': ['<p class="abs e1">06</p>', '<p class="abs e1">08</p>'],
+  'graphic/photography': ['<p class="abs e2">07</p>', '<p class="abs e2">09</p>'],
   'graphic/contact': ['<p class="abs e1">08</p>', '<p class="abs e1">10</p>'],
 };
+// Section numbers in the index strip at the foot of each page, for the combined magazine
+const SECTION_NO = { introduction: '01', arrive: '04', 'web-design': '05', silvercrow: '06', posters: '07', illustration: '08', photography: '09', contact: '10' };
 
 // One Google Fonts request per magazine, with only the families and weights its pages use
 const WEIGHT = [['ExtraLight', 200], ['Thin', 100], ['Light', 300], ['SemiBold', 600], ['Semi Bold', 600],
@@ -123,6 +130,7 @@ for (const [slug, mag] of Object.entries(MAGAZINES)) {
         if (!html.includes(fix[0])) throw new Error(`Section number not found on ${p.mag}/${p.slug}`);
         html = html.replace(fix[0], fix[1]);
       }
+      html = html.replace(/(<a class="strip-link" href="#([a-z-]+)">)\d\d/g, (m, a, id) => SECTION_NO[id] ? a + SECTION_NO[id] : m);
       // Printed page number (bottom corner) = real position in this magazine
       const folios = [...html.matchAll(/<p class="abs e\d+ desk-only">\d{1,2}<\/p>/g)];
       if (folios.length) {
