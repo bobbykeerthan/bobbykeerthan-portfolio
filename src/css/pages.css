@@ -403,3 +403,25 @@
 .is-flow .c-cover3 .cv3-lede { margin-top: 20px; font-size: 24px; }
 .is-flow .c-cover3 .cv3-contact { margin-top: 24px; line-height: 1.6; }
 .is-flow .c-cover3 .cv3-credit { margin-top: 16px; }
+
+/* cover v4 (20 Dec 2026): inverted world photo — forest hangs from the top, the sky is the floor */
+.cv3-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* cover v4: a 2.5D river with Madhubani water — enters at the bottom-left and flows into the gate */
+.cv3-river__mist { fill: #e6dcff; opacity: 0.22; }
+.cv3-river__body { opacity: 0.86; }
+.cv3-river__glint { opacity: 0.9; }
+.cv3-river__art { opacity: 0.78; }
+.cv3-river__art path, .cv3-river__art circle { fill: none; stroke: #fbe9cf; stroke-linecap: round; stroke-linejoin: round; }
+.cv3-mb-border { stroke-width: 2.6; }
+.cv3-mb-bdots { stroke-width: 5; stroke-dasharray: 0.1 15; }
+.cv3-mb-wave { stroke-width: 3; opacity: 0.85; stroke-dasharray: 120 30; animation: cv3-flow 6s linear infinite; }
+.cv3-mb-dots { stroke-width: 5.5; stroke-dasharray: 0.1 21; opacity: 0.8; animation: cv3-flow 6s linear infinite; }
+.cv3-fish path { stroke-width: 2.6; fill: #2c2768; fill-opacity: 0.55; }
+.cv3-fish .cv3-fish__fin { fill: none; }
+.cv3-fish circle { fill: #fbe9cf !important; stroke: none !important; }
+.cv3-fish .cv3-fish__dots { fill: none; stroke-width: 4.5; stroke-dasharray: 0.1 9; }
+@keyframes cv3-flow { to { stroke-dashoffset: -150; } }
+.page:not(.is-current) .cv3-river__art *, #book.is-turning .cv3-river__art * { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .cv3-river__art * { animation: none !important; } }
+.is-canvas .cv3-contact { top: 690px; text-shadow: 0 1px 6px rgba(10, 8, 30, 0.85); }
