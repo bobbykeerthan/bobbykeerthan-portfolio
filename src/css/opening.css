@@ -269,3 +269,29 @@ body.opening { background: var(--night); color: var(--on-night); }
 .opening .op-band .op-card__meta { color: #8f8a80; border-top-color: rgba(242, 239, 232, 0.14); }
 .opening .op-band .op-card__art { background: var(--night-2); }
 .opening .op-band .op-card__art--phone { background: var(--night-2); }
+
+/* ---- Hero: the magazine itself (20 Dec 2026) ---- */
+.op-hero { grid-template-columns: 0.9fr 1.2fr; }
+.op-mag { position: relative; z-index: 1; display: block; perspective: 1800px; color: inherit; text-decoration: none; }
+.op-mag:hover, .op-mag:focus-visible { text-decoration: none; }
+.op-mag__book { position: relative; display: block; aspect-ratio: 1400 / 991; transform: rotateY(-14deg) rotateX(6deg) rotateZ(-1.5deg); transform-origin: 40% 50%; transition: transform 0.7s cubic-bezier(.2, .7, .2, 1); border-radius: 2px 6px 6px 2px;
+  /* page edges on the right and bottom, then a soft drop shadow */
+  box-shadow: 3px 3px 0 #e9e4d8, 6px 6px 0 #d8d2c4, 9px 9px 0 #c9c2b2, 14px 30px 60px rgba(0, 0, 0, 0.6); }
+.op-mag__book::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; /* spine fold + light sheen */
+  background: linear-gradient(90deg, rgba(0,0,0,.45) 0, rgba(0,0,0,.12) 1.6%, rgba(255,255,255,.08) 2.4%, transparent 5%), linear-gradient(115deg, transparent 55%, rgba(255,255,255,.07) 62%, transparent 70%); }
+.op-mag__cover { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.op-mag:hover .op-mag__book, .op-mag:focus-visible .op-mag__book { transform: rotateY(-5deg) rotateX(2deg) rotateZ(0deg) translateY(-8px); }
+.op-mag__hint { display: inline-flex; gap: 8px; align-items: center; margin-top: 26px; font: 500 14px/1.2 var(--sans); opacity: 0.75; transition: opacity 0.3s; }
+.op-mag__hint::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--hot, #e8a33d); animation: op-pulse 1.6s ease-in-out infinite; }
+.op-mag:hover .op-mag__hint { opacity: 1; }
+@keyframes op-pulse { 50% { transform: scale(1.6); opacity: 0.4; } }
+/* the zoom: a fixed copy of the cover grows to fill the screen, then we go to the magazine */
+.op-zoom { position: fixed; z-index: 100; margin: 0; object-fit: cover; pointer-events: none; transition: all 0.75s cubic-bezier(.65, 0, .25, 1); }
+.op-zoom-veil { position: fixed; inset: 0; z-index: 99; background: #141311; opacity: 0; transition: opacity 0.5s ease 0.35s; pointer-events: none; }
+.op-zoom-veil.is-on { opacity: 1; }
+@media (max-width: 900px) {
+  .op-hero { grid-template-columns: 1fr; }
+  .op-mag { width: min(100%, 620px); margin: 12px auto 0; }
+  .op-mag__book { transform: rotateY(-8deg) rotateX(4deg); }
+}
+@media (prefers-reduced-motion: reduce) { .op-mag__book, .op-zoom { transition: none; } .op-mag__hint::before { animation: none; } }

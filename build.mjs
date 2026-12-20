@@ -103,7 +103,7 @@ for (const dir of ['css', 'js', 'img', 'vendor', 'apps', 'video', 'social']) {
   cpSync(join(SRC, dir), join(OUT, dir), { recursive: true });
 }
 writeFileSync(join(OUT, 'index.html'), share(read('index.html'), ''));
-for (const file of ['favicon.svg', 'apple-touch-icon.png', 'og.jpg', '.nojekyll']) {
+for (const file of ['favicon.svg', 'apple-touch-icon.png', 'og.jpg', '.nojekyll', 'Bobby-Keerthan-CV.pdf']) {
   if (existsSync(join(SRC, file))) cpSync(join(SRC, file), join(OUT, file));
 }
 writeFileSync(join(OUT, '404.html'), fill(read('404.html'), { BASE }));
