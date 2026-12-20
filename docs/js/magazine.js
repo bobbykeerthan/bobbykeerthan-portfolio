@@ -218,7 +218,13 @@
     flip.on('changeState', function (e) {
       if (e.data === 'flipping' || e.data === 'user_fold') {
         book.classList.remove('is-closed-front', 'is-closed-back');
+        // Video decoding during the page curl drops frames: show the reels' still frames instead
+        if (!book.classList.contains('is-turning')) {
+          book.classList.add('is-turning');
+          Array.prototype.forEach.call(document.querySelectorAll('.rl-phone video'), function (v) { v.pause(); });
+        }
       } else if (e.data === 'read') {
+        book.classList.remove('is-turning');
         onPageChange(current);
       }
     });
@@ -371,6 +377,7 @@
       btn.className = 'rl-sound';
       btn.setAttribute('aria-label', 'Sound for ' + (v.getAttribute('aria-label') || 'this reel'));
       reelLabel(btn, false);
+      if (v.poster) v.parentNode.style.backgroundImage = 'url(' + v.poster + ')';
       btn.addEventListener('click', function (e) {
         e.stopPropagation();
         var turnOn = v.muted;
