@@ -391,3 +391,41 @@
     updateReels();
   })();
 })();
+
+// ---------- Hand-over from the homepage zoom ----------
+// The homepage left its cover image centred on screen; show the same image in the same
+// place, then glide it onto the real cover and fade it out, so there is no jump.
+(function () {
+  var data;
+  try { data = JSON.parse(sessionStorage.getItem('bk-zoom') || 'null'); sessionStorage.removeItem('bk-zoom'); } catch (e) { return; }
+  if (!data || Date.now() - data.t > 5000) return;
+  var cover = document.querySelector('#book [data-id="cover"]');
+  if (!cover) return;
+  var veil = document.createElement('div');
+  veil.style.cssText = 'position:fixed;inset:0;z-index:999;background:#141311;transition:opacity .4s ease;pointer-events:none';
+  var z = document.createElement('img');
+  z.src = '../img/hero-magazine.webp'; z.alt = '';
+  z.style.cssText = 'position:fixed;left:0;top:0;z-index:1000;transform-origin:0 0;pointer-events:none;will-change:transform,opacity;' +
+    'width:' + data.w + 'px;height:' + data.h + 'px;transform:translate(' + data.x + 'px,' + data.y + 'px);transition:transform .45s cubic-bezier(.3,.7,.2,1),opacity .3s ease .4s';
+  document.body.appendChild(veil); document.body.appendChild(z);
+  veil.style.visibility = z.style.visibility = 'visible';
+  function reveal() { var h = document.documentElement; h.classList.remove('zoom-in'); h.style.background = ''; }
+  function land() {
+    var r = cover.getBoundingClientRect();
+    reveal();
+    if (!r.width) { veil.remove(); z.remove(); return; }
+    z.style.transform = 'translate(' + r.left + 'px,' + r.top + 'px) scale(' + (r.width / data.w) + ',' + (r.height / data.h) + ')';
+    veil.style.opacity = '0';
+    z.style.opacity = '0';
+    setTimeout(function () { veil.remove(); z.remove(); }, 800);
+  }
+  // wait until the book has laid itself out and the cover has painted
+  var start = Date.now(), last = '', still = 0;
+  (function wait() {
+    var r = cover.getBoundingClientRect(), key = [r.left, r.top, r.width].map(Math.round).join();
+    still = (key === last && r.width > 0) ? still + 1 : 0; last = key;
+    // land once the book is ready and the cover has stayed put for a few frames
+    if ((book_ready() && still >= 6) || Date.now() - start > 2000) land(); else requestAnimationFrame(wait);
+  })();
+  function book_ready() { var b = document.getElementById('book'); return b && b.classList.contains('is-ready'); }
+})();

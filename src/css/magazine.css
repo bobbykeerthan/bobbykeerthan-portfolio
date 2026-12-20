@@ -439,3 +439,6 @@
 .is-canvas .view-toggle { background: rgba(242, 239, 232, 0.92); color: var(--ink); border-color: transparent; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4); }
 .is-canvas .view-toggle:hover { background: var(--cream); }
 .is-canvas .mag-menu__item:hover { background: rgba(26, 25, 22, 0.08); }
+
+/* homepage zoom hand-over: the page stays hidden until magazine.js swaps in its overlay */
+html.zoom-in body { visibility: hidden; }
