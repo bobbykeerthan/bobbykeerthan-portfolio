@@ -300,3 +300,11 @@ body.opening { background: var(--night); color: var(--on-night); }
   .op-mag { width: min(100%, 620px); margin: 12px auto 0; }
 }
 @media (prefers-reduced-motion: reduce) { .op-mag__book, .op-zoom { transition: none; } .op-mag__hint::before { animation: none; } }
+
+/* Homepage hero: the cover's Madhubani river keeps flowing (same lines and timing as the magazine cover) */
+.op-river { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; pointer-events: none; opacity: 0.78; }
+.op-river path { fill: none; stroke: #fbe9cf; stroke-linecap: round; stroke-linejoin: round; animation: op-river-flow 6s linear infinite; }
+.op-river__wave { stroke-width: 3; opacity: 0.85; stroke-dasharray: 120 30; }
+.op-river__dots { stroke-width: 5.5; stroke-dasharray: 0.1 21; opacity: 0.8; }
+@keyframes op-river-flow { to { stroke-dashoffset: -150; } }
+@media (prefers-reduced-motion: reduce) { .op-river path { animation: none; } }
